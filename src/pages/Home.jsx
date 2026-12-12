@@ -1,130 +1,71 @@
 import React from 'react';
-
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import HeroSection from '../components/Hero'; // Renamed import to avoid conflict
-import ServiceCard from '../components/ServiceCard';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Map, Moon, Bus, Users, Clock, ShieldCheck } from 'lucide-react';
+import QuoteForm from '../components/QuoteForm';
+import FleetPlanner from '../components/FleetPlanner';
+import CallToAction from '../components/CallToAction';
+import ServiceGrid from '../components/ServiceGrid';
+import Road from '../components/Road';
 
-const Home = () => {
-    const services = [
-        {
-            icon: Bus,
-            title: "Employee Pickup & Drop",
-            description: "Daily scheduled transport ensuring your employees reach work on time and return home safely."
-        },
-        {
-            icon: Moon,
-            title: "Night Shift Operations",
-            description: "Specialized secure transport for night shift employees with enhanced safety protocols."
-        },
-        {
-            icon: Map,
-            title: "Route Planning",
-            description: "Optimization of routes to minimize travel time and operational costs for your company."
-        },
-        {
-            icon: Users,
-            title: "Monthly Contracts",
-            description: "Flexible corporate monthly packages tailored to your headcount and shift timings."
-        }
-    ];
+const FACTS = [['2014', 'Running since'], ['40+', 'Vehicles'], ['24/7', 'Support line'], ['MSME', 'Registered']];
 
-    return (
-        <div className="bg-rudra-blue min-h-screen">
-            <SEO
-                title="Home"
-                description="Premium corporate employee transport services in Coimbatore."
-                keywords="corporate transport, employee pickup drop, cab service coimbatore"
-            />
-            <HeroSection />
+const SAFETY = ['Police-verified, uniformed drivers', 'GPS tracking on every vehicle', 'Valid permits, fitness certificates and insurance'];
 
-            {/* Services Section */}
-            <section className="py-20 px-4 max-w-7xl mx-auto">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Our Core <span className="text-rudra-accent">Services</span></h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto">
-                        Comprehensive transport solutions designed for the modern IT workforce.
-                    </p>
+const Home = () => (
+    <>
+        <SEO title="Employee Transport in Coimbatore" description="Corporate employee pickup and drop in Coimbatore since 2014, including night shifts." keywords="corporate transport, employee pickup drop, cab service coimbatore" />
+
+        <section className="hero pb-12 pt-10 md:pb-16 md:pt-16">
+            <div className="wrap grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+                <div className="rise">
+                    <p className="plate justify-self-start">Coimbatore</p>
+                    <h1 className="mt-4 text-5xl text-white sm:text-6xl lg:text-7xl">Your team gets to work, and gets home.</h1>
+                    <p className="mt-5 max-w-lg text-xl text-[#c4cfe0]">Employee pickup and drop for companies, day and night shifts, run by Rudra Travel Service since 2014.</p>
+                    <dl className="mt-8 grid max-w-lg grid-cols-2 gap-5 border-t border-white/20 pt-6 sm:grid-cols-4">
+                        {FACTS.map(([value, label]) => (
+                            <div key={label} className="flex flex-col-reverse">
+                                <dt className="text-sm text-[#c4cfe0]">{label}</dt>
+                                <dd className="font-display text-4xl font-bold leading-none text-plate">{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {services.map((service, index) => (
-                        <ServiceCard key={index} {...service} />
-                    ))}
-                </div>
-            </section>
+                <div className="rise"><QuoteForm /></div>
+            </div>
+        </section>
+        <Road />
 
-            {/* Safety Banner */}
-            <section className="bg-rudra-lightBlue py-16">
-                <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 className="text-3xl font-bold text-white mb-6">Uncompromised <span className="text-rudra-accent">Safety</span></h2>
-                        <p className="text-gray-300 mb-6 leading-relaxed">
-                            Safety is not just a policy; it's our culture. We implement rigorous checks and advanced technology to ensure every ride is secure.
-                        </p>
-                        <ul className="space-y-4">
-                            <li className="flex items-center gap-3 text-gray-300">
-                                <ShieldCheck className="text-rudra-accent" size={20} />
-                                <span>GPS Enabled Vehicles for Real-time Tracking</span>
-                            </li>
-                            <li className="flex items-center gap-3 text-gray-300">
-                                <ShieldCheck className="text-rudra-accent" size={20} />
-                                <span>Strict Female Employee Safety Protocols</span>
-                            </li>
-                            <li className="flex items-center gap-3 text-gray-300">
-                                <ShieldCheck className="text-rudra-accent" size={20} />
-                                <span>Police Verified & Uniformed Drivers</span>
-                            </li>
-                        </ul>
-                        <div className="mt-8">
-                            <a href="/safety" className="text-rudra-accent font-semibold hover:text-white transition-colors flex items-center gap-2">
-                                Read full safety policy &rarr;
-                            </a>
-                        </div>
-                    </div>
-                    <div className="bg-rudra-blue rounded-xl p-8 border border-gray-700">
-                        {/* Placeholder for safety visual */}
-                        <div className="flex flex-col items-center justify-center text-center">
-                            <ShieldCheck size={64} className="text-green-500 mb-4" />
-                            <h3 className="text-xl font-bold text-white">100% Compliance</h3>
-                            <p className="text-gray-400 mt-2 text-sm">Valid Permits, Insurance, and MSME Registered.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        <section className="section wrap">
+            <h2 className="h2">What we run for you</h2>
+            <div className="mt-8"><ServiceGrid /></div>
+        </section>
 
-            {/* Short About Section */}
-            <section className="py-20 max-w-7xl mx-auto px-4 text-center">
-                <h2 className="text-3xl font-bold text-white mb-8">Trusted by Top Corporates</h2>
-                <p className="text-gray-400 mb-12 max-w-3xl mx-auto">
-                    We are proud partners to some of Coimbatore's leading IT firms, providing reliable daily commute for thousands of employees.
-                </p>
-                <div className="flex flex-wrap justify-center gap-12 items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
-                    {/* Logos - represented as text for now if no images */}
-                    <h3 className="text-2xl font-bold text-white">KGiSL</h3>
-                    <h3 className="text-2xl font-bold text-white">Hirotec India</h3>
+        <section className="section border-y border-line bg-[#e4f4f1]">
+            <div className="wrap grid gap-10 md:grid-cols-2 md:items-center">
+                <div>
+                    <h2 className="h2">Night drops are planned around safety</h2>
+                    <ul className="mt-6 space-y-3">
+                        {SAFETY.map((item) => (
+                            <li key={item} className="flex gap-3"><Check className="mt-1 shrink-0 text-go" size={20} aria-hidden="true" />{item}</li>
+                        ))}
+                    </ul>
+                    <Link to="/safety" className="mt-6 inline-flex items-center gap-2 font-semibold text-ink underline">See all safety measures <ArrowRight size={18} aria-hidden="true" /></Link>
                 </div>
-            </section>
-
-            {/* CTA Section */}
-            <section className="bg-gradient-to-r from-rudra-accent to-[#4bd1b0] py-16">
-                <div className="max-w-5xl mx-auto px-4 text-center">
-                    <h2 className="text-3xl md:text-4xl font-bold text-rudra-blue mb-6">Ready to upgrade your employee transport?</h2>
-                    <p className="text-rudra-blue/80 text-lg mb-8 font-medium">Get a customized quote for your organization today.</p>
-                    <div className="flex flex-col sm:flex-row justify-center gap-4">
-                        <a href="/contact" className="bg-rudra-blue text-white px-8 py-4 rounded-lg font-bold hover:bg-white hover:text-rudra-blue transition-all shadow-xl">
-                            Contact Us Now
-                        </a>
-                        <a href="https://wa.me/919994340262" className="bg-white text-rudra-blue px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-all shadow-xl">
-                            WhatsApp Chat
-                        </a>
-                    </div>
+                <div className="rounded-lg border-l-8 border-plate bg-white p-6 shadow-lg md:p-8">
+                    <p className="font-display text-3xl font-semibold leading-tight text-ink">For late-night drops, female employees are never the last to be dropped off unless accompanied by a security guard.</p>
+                    <p className="mt-3 text-sm">Guard provided if required by the client.</p>
                 </div>
-            </section>
+            </div>
+        </section>
 
-        </div>
-    );
-};
+        <section className="section wrap reveal">
+            <FleetPlanner />
+            <p className="mt-10 text-center text-lg">Trusted for daily commutes by <strong className="text-ink">KGiSL</strong> and <strong className="text-ink">Hirotec India</strong>.</p>
+        </section>
+
+        <CallToAction />
+    </>
+);
 
 export default Home;

@@ -1,11 +1,11 @@
 # Rudra Travel Service Website
 
-Professional corporate transport website built with React, Vite, Tailwind CSS, and Framer Motion.
+Professional corporate transport website built with React, Vite, Tailwind CSS.
 
 ## Features
 
 - **Responsive Design:** Optimized for Mobile, Tablet, and Desktop.
-- **Modern UI:** Corporate aesthetics with smooth animations using Framer Motion.
+- **Modern UI:** Corporate aesthetics.
 - **Pages:** Home, About, Services, Safety, Fleet, Clients, Contact.
 - **Integration:** Google Maps embed and WhatsApp integration for direct inquiries.
 - **SEO:** Meta tag management using `react-helmet-async`.
@@ -15,7 +15,6 @@ Professional corporate transport website built with React, Vite, Tailwind CSS, a
 - **Framework:** React + Vite
 - **Styling:** Tailwind CSS
 - **Icons:** Lucide React
-- **Animations:** Framer Motion
 - **Routing:** React Router DOM
 
 ## Getting Started
@@ -54,10 +53,10 @@ Professional corporate transport website built with React, Vite, Tailwind CSS, a
 
 The contact form is configured to redirect inquiries directly to WhatsApp.
 
-1.  Open `src/pages/Contact.jsx`.
-2.  Update the `phoneNumber` variable with your business WhatsApp number.
+1.  Open `src/data.js`.
+2.  Update the `PHONE` value with your business WhatsApp number.
     ```javascript
-    const phoneNumber = "919994340262";
+    export const PHONE = "+919994340262";
     ```
 
 ## Deployment

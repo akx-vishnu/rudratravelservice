@@ -1,114 +1,47 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, ShieldCheck } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Phone } from 'lucide-react';
+import { NAV, PHONE, PHONE_LABEL } from '../data';
+
+const linkClass = ({ isActive }) =>
+    `block border-b-[3px] py-3 font-semibold lg:py-1 ${isActive ? 'border-plate text-ink' : 'border-transparent text-body hover:text-ink'}`;
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const location = useLocation();
+    const [open, setOpen] = useState(false);
+    const { pathname } = useLocation();
 
-    const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'About Us', path: '/about' },
-        { name: 'Services', path: '/services' },
-        { name: 'Safety', path: '/safety' },
-        { name: 'Fleet', path: '/fleet' },
-        { name: 'Clients', path: '/clients' },
-        { name: 'Contact', path: '/contact' },
-    ];
-
-    const toggleMenu = () => setIsOpen(!isOpen);
+    useEffect(() => setOpen(false), [pathname]);
+    useEffect(() => {
+        const onKey = (e) => e.key === 'Escape' && setOpen(false);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
 
     return (
-        <nav className="bg-rudra-blue text-white sticky top-0 z-50 shadow-lg border-b border-rudra-lightBlue">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
-                    <Link to="/" className="flex items-center space-x-2">
-                        <div className="bg-white p-2 rounded-full">
-                            <ShieldCheck className="h-8 w-8 text-rudra-blue" />
-                        </div>
-                        <div className="flex flex-col">
-                            <span className="text-xl font-bold tracking-wider text-rudra-white">RUDRA</span>
-                            <span className="text-xs text-rudra-accent tracking-widest">TRAVEL SERVICE</span>
-                        </div>
-                    </Link>
-
-                    {/* Desktop Menu */}
-                    <div className="hidden md:block">
-                        <div className="ml-10 flex items-baseline space-x-4">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.name}
-                                    to={link.path}
-                                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 ${location.pathname === link.path
-                                            ? 'text-rudra-accent bg-rudra-lightBlue'
-                                            : 'text-gray-300 hover:text-white hover:bg-rudra-lightBlue'
-                                        }`}
-                                >
-                                    {link.name}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* CTA Button */}
-                    <div className="hidden md:block">
-                        <a
-                            href="tel:+919994340262"
-                            className="flex items-center gap-2 bg-rudra-accent text-rudra-blue px-4 py-2 rounded-full font-bold hover:bg-white transition-colors"
-                        >
-                            <Phone size={18} />
-                            <span>Call Now</span>
-                        </a>
-                    </div>
-
-                    {/* Mobile menu button */}
-                    <div className="md:hidden">
-                        <button
-                            onClick={toggleMenu}
-                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-rudra-lightBlue focus:outline-none"
-                        >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
-                        </button>
-                    </div>
+        <header className="sticky top-0 z-40 border-b border-line bg-white">
+            <div className="wrap flex h-[72px] items-center justify-between gap-4">
+                <Link to="/" className="flex items-center gap-3">
+                    <img src="/favicon.svg" alt="" width="40" height="40" />
+                    <span className="font-display text-2xl font-bold leading-none text-ink">Rudra<span className="block text-sm font-semibold text-body">Travel Service</span></span>
+                </Link>
+                <nav aria-label="Main" className="hidden gap-7 lg:flex">
+                    {NAV.map(([name, path]) => <NavLink key={path} to={path} className={linkClass}>{name}</NavLink>)}
+                </nav>
+                <div className="flex items-center gap-2">
+                    <a href={`tel:${PHONE}`} className="btn-plate hidden tabular-nums sm:inline-flex">
+                        <Phone size={18} aria-hidden="true" /> {PHONE_LABEL}
+                    </a>
+                    <button type="button" onClick={() => setOpen(!open)} className="btn px-3 text-ink lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>
+                        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                    </button>
                 </div>
             </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-rudra-lightBlue overflow-hidden"
-                    >
-                        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.name}
-                                    to={link.path}
-                                    onClick={() => setIsOpen(false)}
-                                    className={`block px-3 py-2 rounded-md text-base font-medium ${location.pathname === link.path
-                                            ? 'text-rudra-accent bg-rudra-blue'
-                                            : 'text-gray-300 hover:text-white hover:bg-rudra-blue'
-                                        }`}
-                                >
-                                    {link.name}
-                                </Link>
-                            ))}
-                            <a
-                                href="tel:+919994340262"
-                                className="block w-full text-center mt-4 bg-rudra-accent text-rudra-blue px-4 py-3 rounded-md font-bold"
-                            >
-                                Call Now
-                            </a>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </nav>
+            {open && (
+                <nav id="mobile-menu" aria-label="Main" className="wrap border-t border-line pb-3 lg:hidden">
+                    {NAV.map(([name, path]) => <NavLink key={path} to={path} className={linkClass}>{name}</NavLink>)}
+                </nav>
+            )}
+        </header>
     );
 };
 
